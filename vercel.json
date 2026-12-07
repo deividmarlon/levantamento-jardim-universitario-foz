@@ -1,0 +1,21 @@
+{
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/01_Aplicacao/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/01_Aplicacao/data/extra_v2/perfil/:path*",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/octet-stream"
+        }
+      ]
+    }
+  ]
+}

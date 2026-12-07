@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="css/leaflet.css">
+        <meta name="theme-color" content="#512677">
+        <meta name="description" content="Mapa interativo do levantamento do Jardim Universitário, com camadas vetoriais, ortofoto e identificação de pixels.">
+        <title>Levantamento Jardim Universitário</title>
+        <link rel="stylesheet" href="css/app.css">
+    </head>
+    <body>
+        <div id="site-app">
+          <header class="site-header">
+            <div class="brand-icon" aria-hidden="true">⌖</div>
+            <div class="brand-copy">
+              <h1>Levantamento Jardim Universitário</h1>
+              <p>Visualizador geoespacial interativo</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" id="btn-identify" class="header-button header-identify" title="Ativar identificação no mapa" aria-pressed="false" aria-label="Ativar identificação no mapa">◎ <span id="identify-button-label">Identificar: desligado</span></button>
+              <button type="button" id="btn-profile" class="header-button" aria-label="Perfil topográfico" aria-pressed="false" title="Traçar perfil topográfico">⌁ <span>Perfil topográfico</span></button>
+              <button type="button" id="btn-recenter" class="header-button" title="Enquadrar o levantamento">⛶ <span>Centralizar</span></button>
+              <button type="button" id="btn-sidebar" class="header-button mobile-only" aria-expanded="false" aria-controls="sidebar">☰ Camadas</button>
+            </div>
+          </header>
+          <nav class="view-nav" aria-label="Visualizações"><button type="button" data-mode="2d" aria-pressed="true">Mapa 2D</button><button type="button" data-mode="3d" aria-pressed="false">Modelo 3D</button><button type="button" data-mode="pranchas" aria-pressed="false">Pranchas</button></nav>
+          <div id="load-status" role="status" hidden></div>
+          <div class="site-workspace" id="view-2d">
+            <aside class="sidebar" id="sidebar" aria-label="Camadas e informações do mapa">
+              <div class="sidebar-heading">
+                <h2>Camadas do mapa</h2>
+                <p>Ative, oculte e ajuste a transparência.</p>
+              </div>
+              <div id="layers-panel"></div>
+              <div class="sidebar-info-heading">
+                <h2>Identificar no mapa</h2>
+                <p>Ative a ferramenta para consultar atributos e pixels por clique.</p>
+                <label class="identify-switch" for="identify-enabled">
+                  <input id="identify-enabled" type="checkbox" role="switch" aria-describedby="identify-status">
+                  <span class="identify-track" aria-hidden="true"><span class="identify-thumb"></span></span>
+                  <span class="identify-switch-label">Consulta por clique</span>
+                  <span class="identify-switch-state" id="identify-switch-state">Desligada</span>
+                </label>
+                <p id="identify-status" class="identify-status">Desativada: navegue pelo mapa sem abrir as informações.</p>
+              </div>
+              <section class="results" id="identify-results" aria-live="polite">
+                <div class="empty-identify"><span class="empty-icon" aria-hidden="true">◎</span><strong>Identificação desativada</strong><span>Use o interruptor acima ou o botão do cabeçalho para ativar a consulta.</span></div>
+              </section>
+              <div class="sidebar-footer">Dados locais do levantamento · Leaflet + PyQGIS</div>
+            </aside>
+            <main class="map-workspace" aria-label="Mapa interativo">
+              <div id="map" aria-label="Mapa do Jardim Universitário"></div>
+              <div class="map-hint is-hidden" id="map-hint">Identificação ativada · clique no mapa</div>
+            </main>
+          </div>
+          <section class="mode-workspace" id="view-3d" hidden aria-label="Modelo tridimensional">
+            <div class="mode-title"><div><h2>Reconstrução tridimensional</h2><p>Modelo texturizado 3D01 · voo circular</p></div><a id="model-download" class="action-link" download>↓ GLB original</a></div>
+            <div class="model-layout"><div class="model-stage" id="model-stage"><div id="model-status" role="status">Carregue a visualização 3D para explorar o modelo.</div><div id="viewer-host"></div></div>
+              <aside class="model-info"><h3>Controles</h3><p>Arraste para orbitar, use a roda para zoom e o botão direito (ou gesto de dois dedos) para deslocar.</p><div class="model-actions"><button id="model-reset">Restaurar vista</button><button id="model-top">Vista superior</button><button id="model-spin" aria-pressed="false">Órbita automática</button><button id="model-full">Tela cheia</button></div><h3>Indicadores</h3><dl><dt>Fotografias</dt><dd>64/64</dd><dt>Pontos densos (nuvem)</dt><dd>7.324.112</dd><dt>GSD médio estimado</dt><dd>1,72 cm</dd><dt>Erro de reprojeção</dt><dd>1,77 px</dd><dt>Área reportada</dt><dd>19,44 ha</dd></dl><p class="method-note">Aquisição: 15/11/2025. Georreferenciamento por GPS, sem GCPs e sem validação posicional independente. Vista em perspectiva, sem escala cartográfica fixa.</p></aside></div>
+          </section>
+          <section class="mode-workspace" id="view-pranchas" hidden aria-label="Pranchas cartográficas">
+            <div class="mode-title"><div><h2>Pranchas cartográficas</h2><p>20 produtos finais · A3 paisagem</p></div><div class="gallery-filters"><input id="plate-search" type="search" placeholder="Buscar prancha" aria-label="Buscar prancha"><select id="plate-category" aria-label="Categoria"><option value="all">Todas as categorias</option><option value="contexto">Contextualização</option><option value="validacao">Levantamento e validação</option><option value="tematico">Produtos temáticos</option><option value="diagnostico">Diagnósticos</option><option value="ambiental">Análise ambiental</option><option value="3d">Reconstrução 3D</option></select></div></div>
+            <div id="plates-status" role="status"></div><div id="plates-grid" class="plates-grid"></div>
+          </section>
+        </div>
+        <dialog id="plate-dialog" class="plate-dialog"><div class="plate-toolbar"><strong id="plate-title"></strong><div><button id="plate-prev" aria-label="Prancha anterior">‹</button><button id="plate-next" aria-label="Prancha seguinte">›</button><a id="plate-pdf" download>PDF</a><a id="plate-png" download>PNG</a><button id="plate-full">Tela cheia</button><button id="plate-close" aria-label="Fechar">✕</button></div></div><div class="plate-image-wrap"><img id="plate-image" alt=""></div><p id="plate-caption"></p></dialog>
+        <div id="attribute-modal" class="attribute-modal" role="dialog" aria-modal="true" aria-labelledby="attribute-title" hidden>
+          <div id="attribute-backdrop" class="attribute-backdrop"></div>
+          <section class="attribute-dialog">
+            <div class="attribute-top">
+              <div class="attribute-heading">
+                <h2 id="attribute-title">Tabela de atributos</h2>
+                <p id="attribute-subtitle">Dados dos vetores</p>
+              </div>
+              <button id="attribute-close" type="button" class="attribute-close" aria-label="Fechar tabela de atributos" title="Fechar tabela">✕</button>
+            </div>
+            <div class="attribute-toolbar">
+              <label class="attribute-search-label" for="attribute-search">Pesquisar
+                <input id="attribute-search" type="search" placeholder="Filtrar atributos por ID, valor, elevação…" autocomplete="off">
+              </label>
+              <button type="button" id="attribute-csv" class="attribute-csv">↓ Exportar CSV</button>
+            </div>
+            <div id="attribute-summary" class="attribute-summary"></div>
+            <p id="attribute-note" class="attribute-note"></p>
+            <div class="attribute-table-scroll"><table class="attribute-table"><thead id="attribute-head"></thead><tbody id="attribute-body"></tbody></table></div>
+            <div class="attribute-bottom">
+              <span id="attribute-count"></span>
+              <div class="attribute-pagination"><button type="button" id="attribute-prev">Anterior</button><span id="attribute-page"></span><button type="button" id="attribute-next">Próxima</button></div>
+            </div>
+          </section>
+        </div>
+        <dialog id="profile-intro" class="profile-dialog profile-intro"><h2>Perfil topográfico</h2><p>Clique em dois pontos dentro da área de interesse</p><div class="profile-actions"><button id="profile-cancel" type="button">Cancelar</button><button id="profile-ok" type="button">Ok</button></div></dialog>
+        <dialog id="profile-result" class="profile-dialog profile-result" aria-labelledby="profile-title"><div class="profile-head"><h2 id="profile-title">Perfil topográfico</h2><div class="profile-actions"><button id="profile-save" type="button">↓ Baixar gráfico (PNG)</button><button id="profile-close" type="button" aria-label="Fechar perfil">✕</button></div></div><p id="profile-summary"></p><div id="profile-series" aria-label="Séries do gráfico"></div><div class="profile-chart-wrap"><canvas id="profile-chart" role="img" aria-label="Gráfico do perfil topográfico; distância em metros e valores em metros"></canvas></div><p id="profile-detail" role="status"></p><p class="profile-note">Amostras do pixel original, sem interpolação. MDSn representa altura relativa; MDS e MDT representam cotas. Lacunas indicam ausência de dados.</p></dialog>
+        <script src="js/leaflet.js"></script>
+        <script src="js/modes.js"></script>
+        <script src="data/catalogo_2d.js" onerror="document.getElementById('load-status').hidden=false;document.getElementById('load-status').textContent='Recursos 2D ainda não preparados. Execute o script de exportação.'"></script>
+        <script src="data/extra_v2/catalogo.js" onerror="console.warn('Recursos de download e perfil ainda não preparados')"></script>
+        <script src="js/map.js"></script>
+        <script src="js/app.js"></script>
+        <script src="js/profile.js"></script>
+    </body>
+</html>

@@ -1,0 +1,174 @@
+{
+  "titulo": "Levantamento Jardim Universitário",
+  "pranchas": [
+    {
+      "id": "01",
+      "titulo": "Localização da área de estudo",
+      "pdf": "pranchas/pdf/01_localizacao.pdf",
+      "png": "pranchas/png/01_localizacao.png",
+      "miniatura": "pranchas/miniatura/01_localizacao.webp",
+      "previa": "pranchas/previa/01_localizacao.webp"
+    },
+    {
+      "id": "02",
+      "titulo": "Planejamento e trajetórias dos voos",
+      "pdf": "pranchas/pdf/02_trajetorias_voos.pdf",
+      "png": "pranchas/png/02_trajetorias_voos.png",
+      "miniatura": "pranchas/miniatura/02_trajetorias_voos.webp",
+      "previa": "pranchas/previa/02_trajetorias_voos.webp"
+    },
+    {
+      "id": "03",
+      "titulo": "Delimitação da área de estudo",
+      "pdf": "pranchas/pdf/03_delimitacao.pdf",
+      "png": "pranchas/png/03_delimitacao.png",
+      "miniatura": "pranchas/miniatura/03_delimitacao.webp",
+      "previa": "pranchas/previa/03_delimitacao.webp"
+    },
+    {
+      "id": "04",
+      "titulo": "Ortomosaico da área de estudo",
+      "pdf": "pranchas/pdf/04_ortomosaico.pdf",
+      "png": "pranchas/png/04_ortomosaico.png",
+      "miniatura": "pranchas/miniatura/04_ortomosaico.webp",
+      "previa": "pranchas/previa/04_ortomosaico.webp"
+    },
+    {
+      "id": "05",
+      "titulo": "Distribuição dos pontos GNSS",
+      "pdf": "pranchas/pdf/05_controle_gnss.pdf",
+      "png": "pranchas/png/05_controle_gnss.png",
+      "miniatura": "pranchas/miniatura/05_controle_gnss.webp",
+      "previa": "pranchas/previa/05_controle_gnss.webp"
+    },
+    {
+      "id": "06",
+      "titulo": "Validação planimétrica",
+      "pdf": "pranchas/pdf/06_validacao_planimetrica.pdf",
+      "png": "pranchas/png/06_validacao_planimetrica.png",
+      "miniatura": "pranchas/miniatura/06_validacao_planimetrica.webp",
+      "previa": "pranchas/previa/06_validacao_planimetrica.webp"
+    },
+    {
+      "id": "07",
+      "titulo": "Validação altimétrica",
+      "pdf": "pranchas/pdf/07_validacao_altimetrica.pdf",
+      "png": "pranchas/png/07_validacao_altimetrica.png",
+      "miniatura": "pranchas/miniatura/07_validacao_altimetrica.webp",
+      "previa": "pranchas/previa/07_validacao_altimetrica.webp"
+    },
+    {
+      "id": "08",
+      "titulo": "Modelo digital de superfície (MDS)",
+      "pdf": "pranchas/pdf/08_mds.pdf",
+      "png": "pranchas/png/08_mds.png",
+      "miniatura": "pranchas/miniatura/08_mds.webp",
+      "previa": "pranchas/previa/08_mds.webp"
+    },
+    {
+      "id": "09",
+      "titulo": "Modelo digital do terreno (MDT)",
+      "pdf": "pranchas/pdf/09_mdt.pdf",
+      "png": "pranchas/png/09_mdt.png",
+      "miniatura": "pranchas/miniatura/09_mdt.webp",
+      "previa": "pranchas/previa/09_mdt.webp"
+    },
+    {
+      "id": "10",
+      "titulo": "Modelo digital de superfície normalizado (MDSn)",
+      "pdf": "pranchas/pdf/10_mdsn.pdf",
+      "png": "pranchas/png/10_mdsn.png",
+      "miniatura": "pranchas/miniatura/10_mdsn.webp",
+      "previa": "pranchas/previa/10_mdsn.webp"
+    },
+    {
+      "id": "11",
+      "titulo": "Hipsometria",
+      "pdf": "pranchas/pdf/11_hipsometria.pdf",
+      "png": "pranchas/png/11_hipsometria.png",
+      "miniatura": "pranchas/miniatura/11_hipsometria.webp",
+      "previa": "pranchas/previa/11_hipsometria.webp"
+    },
+    {
+      "id": "12",
+      "titulo": "Sombreamento do relevo",
+      "pdf": "pranchas/pdf/12_hillshade.pdf",
+      "png": "pranchas/png/12_hillshade.png",
+      "miniatura": "pranchas/miniatura/12_hillshade.webp",
+      "previa": "pranchas/previa/12_hillshade.webp"
+    },
+    {
+      "id": "13",
+      "titulo": "Declividade percentual",
+      "pdf": "pranchas/pdf/13_declividade_percentual.pdf",
+      "png": "pranchas/png/13_declividade_percentual.png",
+      "miniatura": "pranchas/miniatura/13_declividade_percentual.webp",
+      "previa": "pranchas/previa/13_declividade_percentual.webp"
+    },
+    {
+      "id": "14",
+      "titulo": "Classes de declividade",
+      "pdf": "pranchas/pdf/14_declividade_classes.pdf",
+      "png": "pranchas/png/14_declividade_classes.png",
+      "miniatura": "pranchas/miniatura/14_declividade_classes.webp",
+      "previa": "pranchas/previa/14_declividade_classes.webp"
+    },
+    {
+      "id": "15",
+      "titulo": "Orientação das vertentes",
+      "pdf": "pranchas/pdf/15_orientacao_vertentes.pdf",
+      "png": "pranchas/png/15_orientacao_vertentes.png",
+      "miniatura": "pranchas/miniatura/15_orientacao_vertentes.webp",
+      "previa": "pranchas/previa/15_orientacao_vertentes.webp"
+    },
+    {
+      "id": "16",
+      "titulo": "Curvas de nível",
+      "pdf": "pranchas/pdf/16_curvas_nivel.pdf",
+      "png": "pranchas/png/16_curvas_nivel.png",
+      "miniatura": "pranchas/miniatura/16_curvas_nivel.webp",
+      "previa": "pranchas/previa/16_curvas_nivel.webp"
+    },
+    {
+      "id": "17",
+      "titulo": "Diagnóstico de interpolação — MDS",
+      "pdf": "pranchas/pdf/17_diagnostico_mds.pdf",
+      "png": "pranchas/png/17_diagnostico_mds.png",
+      "miniatura": "pranchas/miniatura/17_diagnostico_mds.webp",
+      "previa": "pranchas/previa/17_diagnostico_mds.webp"
+    },
+    {
+      "id": "18",
+      "titulo": "Diagnóstico de interpolação — MDT",
+      "pdf": "pranchas/pdf/18_diagnostico_mdt.pdf",
+      "png": "pranchas/png/18_diagnostico_mdt.png",
+      "miniatura": "pranchas/miniatura/18_diagnostico_mdt.webp",
+      "previa": "pranchas/previa/18_diagnostico_mdt.webp"
+    },
+    {
+      "id": "19",
+      "titulo": "Drenagem e APP potencial",
+      "pdf": "pranchas/pdf/19_drenagem_app.pdf",
+      "png": "pranchas/png/19_drenagem_app.png",
+      "miniatura": "pranchas/miniatura/19_drenagem_app.webp",
+      "previa": "pranchas/previa/19_drenagem_app.webp"
+    },
+    {
+      "id": "20",
+      "titulo": "Reconstrução tridimensional",
+      "pdf": "pranchas/pdf/20_reconstrucao.pdf",
+      "png": "pranchas/png/20_reconstrucao.png",
+      "miniatura": "pranchas/miniatura/20_reconstrucao.webp",
+      "previa": "pranchas/previa/20_reconstrucao.webp"
+    }
+  ],
+  "modelo": {
+    "url": "modelos/jardim_universitario.glb",
+    "bytes": 74488012,
+    "sha256": "b1dee17529bda5c72547a16d3ecc44253dc301c1e292a53ce4cce0222320d5ef",
+    "produto": "3D01 Circular",
+    "fotos": 64,
+    "pontos_nuvem_densa": 7324112,
+    "validacao_posicional": "Não realizada de forma independente"
+  }
+}
